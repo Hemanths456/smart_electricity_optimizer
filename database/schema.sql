@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS smart_electricity_optimizer
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE smart_electricity_optimizer;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS appliances (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  category VARCHAR(60) DEFAULT 'Other',
+  watts DECIMAL(10,2) NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  hours_per_day DECIMAL(5,2) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_appliance_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS usage_records (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  usage_date DATE NOT NULL,
+  units_kwh DECIMAL(10,2) NOT NULL,
+  amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+  note VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_usage_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_usage_user_date (user_id, usage_date)
+);
