@@ -8,6 +8,7 @@ const pool = mysql.createPool({
     user: process.env.MYSQLUSER || process.env.DB_USER || 'root',
     password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD || '',
     database: process.env.MYSQLDATABASE || process.env.DB_NAME || 'smart_electricity_optimizer',
+
     waitForConnections: true,
     connectionLimit: 10,
     decimalNumbers: true
